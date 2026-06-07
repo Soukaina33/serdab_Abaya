@@ -19,7 +19,7 @@ const ProductCard = ({ product }) => {
 
   const productName = language === 'ar' ? product.name : (product.nameEn || product.name);
   const discountAmount = product.discount ? Math.floor(product.price * product.discount / 100) : 0;
-  const originalPrice = product.oldPrice || product.price + discountAmount;
+  const originalPrice = product.oldPrice || (product.price - discountAmount);
 
   const handleAddToCart = (e) => {
     e.preventDefault();
